@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mentoria Tática | Prof. Samuel Silva</title>
+<meta name="description" content="Mentoria Tática para carreiras policiais. Plano, cobrança e acompanhamento diário com quem já vestiu a farda. PM, PC, PRF, PF.">
+<meta property="og:title" content="Mentoria Tática | Carreiras Policiais">
+<meta property="og:description" content="Estudar sem rumo não aprova. Estratégia aprova. Acompanhamento diário com o Capitão Samuel Silva.">
+<meta property="og:image" content="emblema.webp">
+<meta name="theme-color" content="#07070a">
+<link rel="icon" href="emblema.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&family=Orbitron:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07070a; --bg2:#0d0d12; --card:#121218; --card2:#17171f;
+  --linha:rgba(255,255,255,.09); --linha2:rgba(255,255,255,.16);
+  --txt:#f2f2f5; --cinza:#a3a3ad; --cinza2:#6e6e78;
+  --verm:#ff2a3d; --verm2:#c5101f; --azul:#2f6bff; --roxo:#7b2fbf;
+  --f-d:"Bebas Neue",Impact,sans-serif; --f-c:"Barlow Condensed",sans-serif; --f-b:"Barlow",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--txt);font-family:var(--f-b);font-size:17px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1160px,100% - 32px);margin-inline:auto}
+section{position:relative;padding:96px 0}
+.grao::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.05;background-image:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 3px)}
+
+/* progresso */
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--verm),#ff7a85);z-index:60;box-shadow:0 0 12px var(--verm)}
+
+/* faixa de alerta */
+.alerta{background:#000;border-bottom:1px solid var(--linha);font-family:var(--f-c);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;color:var(--cinza);overflow:hidden;white-space:nowrap}
+.alerta .trilho{display:inline-flex;gap:48px;padding:8px 0;animation:corre 32s linear infinite}
+.alerta b{color:var(--verm)}
+@keyframes corre{to{transform:translateX(-50%)}}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(7,7,10,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--linha)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none}
+.marca img{width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 0 8px rgba(255,42,61,.35))}
+.marca span{font-family:"Orbitron",sans-serif;font-weight:800;font-size:1rem;letter-spacing:.04em;line-height:1}
+.marca small{display:block;font-family:var(--f-c);font-weight:700;letter-spacing:.32em;font-size:.62rem;color:var(--verm);margin-top:4px}
+.menu{display:none;gap:26px;font-family:var(--f-c);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.88rem}
+.menu a{text-decoration:none;color:var(--cinza);transition:color .2s}
+.menu a:hover{color:var(--txt)}
+@media (min-width:900px){.menu{display:flex}}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--f-c);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:1rem;text-decoration:none;border:0;cursor:pointer;border-radius:8px;padding:16px 26px;transition:transform .15s,box-shadow .2s,background .2s;position:relative;overflow:hidden;min-height:52px}
+.btn-v{background:linear-gradient(180deg,var(--verm),var(--verm2));color:#fff;box-shadow:0 10px 30px -10px rgba(255,42,61,.8),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-v:hover{transform:translateY(-2px);box-shadow:0 16px 36px -10px rgba(255,42,61,.95)}
+.btn-v::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);animation:brilho 3.6s ease-in-out infinite}
+@keyframes brilho{60%,100%{transform:translateX(120%)}}
+.btn-o{background:rgba(255,255,255,.04);color:var(--txt);border:1px solid var(--linha2)}
+.btn-o:hover{background:rgba(255,255,255,.09)}
+.btn-p{padding:11px 18px;font-size:.85rem;min-height:44px}
+.btn svg{flex:none}
+
+/* rótulos */
+.rotulo{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-c);font-weight:700;letter-spacing:.28em;text-transform:uppercase;font-size:.8rem;color:var(--cinza)}
+.rotulo i{font-style:normal;font-family:var(--f-d);font-size:1.05rem;letter-spacing:.06em;color:#fff;background:var(--verm);border-radius:4px;padding:1px 7px}
+.titulo{font-family:var(--f-d);font-weight:400;font-size:clamp(2.6rem,6vw,4.4rem);line-height:.95;letter-spacing:.01em;margin-top:14px}
+.titulo em{font-style:normal;color:var(--verm)}
+.sub{color:var(--cinza);max-width:620px;margin-top:14px}
+.centro{text-align:center}.centro .sub{margin-inline:auto}
+
+/* HERO */
+.hero{padding:56px 0 40px;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url(cena.jpg) 72% 60%/cover no-repeat;opacity:.38}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--bg) 18%,rgba(7,7,10,.72) 55%,rgba(7,7,10,.55)),linear-gradient(0deg,var(--bg),transparent 30%)}
+.hero-grid{display:grid;gap:36px;align-items:center}
+@media (min-width:960px){.hero-grid{grid-template-columns:1.1fr .9fr}}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--linha2);background:rgba(0,0,0,.4);border-radius:999px;padding:7px 14px;font-family:var(--f-c);font-weight:700;letter-spacing:.16em;font-size:.78rem;text-transform:uppercase}
+.chip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--verm);box-shadow:0 0 0 0 rgba(255,42,61,.7);animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(255,42,61,0)}100%{box-shadow:0 0 0 0 rgba(255,42,61,0)}}
+.hero h1{font-family:var(--f-d);font-weight:400;font-size:clamp(3.2rem,9vw,6.4rem);line-height:.9;margin:22px 0 20px;letter-spacing:.01em}
+.hero h1 .riscado{position:relative;color:var(--cinza2);display:inline-block}
+.hero h1 .riscado::after{content:"";position:absolute;left:-2%;top:52%;height:.09em;width:0;background:var(--verm);box-shadow:0 0 14px var(--verm);transform:rotate(-2deg);animation:risca .7s .6s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes risca{to{width:104%}}
+.hero h1 .hl{color:var(--verm);text-shadow:0 0 30px rgba(255,42,61,.45)}
+.hero .lead{color:#cfcfd6;font-size:1.08rem;max-width:560px}
+.hero .lead b{color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.selos{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.selos span{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--linha);background:rgba(0,0,0,.45);border-radius:8px;padding:8px 12px;font-size:.88rem;color:#d4d4da}
+.selos svg{color:var(--verm)}
+
+/* emblema + sirene */
+.palco{position:relative;display:grid;place-items:center;perspective:900px;min-height:380px}
+.palco .luz{position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(123,47,191,.45),transparent 65%);filter:blur(10px);animation:respira 4s ease-in-out infinite}
+@keyframes respira{50%{transform:scale(1.08);opacity:.8}}
+.emblema{width:min(420px,82vw);transform-style:preserve-3d;transition:transform .15s ease-out;filter:drop-shadow(0 30px 40px rgba(0,0,0,.7));animation:flutua 6s ease-in-out infinite}
+.emblema.mexendo{animation:none}
+@keyframes flutua{50%{transform:translateY(-10px)}}
+.dica{display:flex;align-items:center;gap:8px;justify-content:center;font-family:var(--f-c);font-weight:700;letter-spacing:.2em;font-size:.72rem;text-transform:uppercase;color:var(--cinza2);margin-top:6px}
+.dica::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cinza2)}
+.sirene-btn{margin:16px auto 0;display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.55);border:1px solid var(--linha2);color:#fff;border-radius:999px;padding:9px 18px 9px 10px;font-family:var(--f-c);font-weight:800;letter-spacing:.16em;font-size:.85rem;text-transform:uppercase;cursor:pointer;min-height:44px}
+.sirene-btn .giro{width:26px;height:26px;border-radius:50%;background:conic-gradient(var(--verm) 0 50%,var(--azul) 50% 100%);box-shadow:0 0 12px rgba(255,42,61,.6)}
+.sirene-on .sirene-btn .giro{animation:gira .35s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.strobo{position:fixed;inset:0;pointer-events:none;z-index:40;opacity:0;transition:opacity .2s}
+.sirene-on .strobo{opacity:1;animation:pisca .5s steps(1) infinite}
+@keyframes pisca{0%{background:radial-gradient(ellipse at 0% 0%,rgba(255,30,50,.38),transparent 55%),radial-gradient(ellipse at 100% 0%,rgba(40,90,255,.06),transparent 55%)}50%{background:radial-gradient(ellipse at 100% 0%,rgba(40,90,255,.42),transparent 55%),radial-gradient(ellipse at 0% 0%,rgba(255,30,50,.06),transparent 55%)}}
+.role{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:30px;font-family:var(--f-c);font-weight:700;letter-spacing:.3em;font-size:.7rem;color:var(--cinza2)}
+.role i{width:22px;height:34px;border:2px solid var(--cinza2);border-radius:12px;position:relative}
+.role i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:var(--verm);animation:desce 1.6s infinite}
+@keyframes desce{80%{transform:translateY(10px);opacity:0}}
+
+/* fita de isolamento */
+.fitas{position:relative;height:150px;overflow:hidden;margin-top:-10px}
+.fita{position:absolute;left:-5%;width:110%;white-space:nowrap;overflow:hidden;font-family:var(--f-c);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:1.15rem;padding:10px 0;border-block:6px solid transparent;border-image:repeating-linear-gradient(90deg,#fff 0 22px,#111 22px 44px) 6}
+.fita .trilho{display:inline-flex;gap:40px;animation:corre 40s linear infinite}
+.fita .trilho span{display:inline-flex;align-items:center;gap:40px}
+.fita .trilho span::after{content:"";width:12px;height:12px;background:var(--verm);transform:rotate(45deg);box-shadow:0 0 10px var(--verm)}
+.fita.a{top:22px;background:#0b0b0f;transform:rotate(-3deg)}
+.fita.b{top:70px;background:var(--verm2);transform:rotate(2deg);opacity:.92}
+.fita.b .trilho{animation-direction:reverse;animation-duration:46s}
+.fita.b .trilho span::after{background:#fff;box-shadow:none}
+
+/* diagnóstico */
+.alvos{display:grid;gap:16px;margin-top:40px}
+@media (min-width:820px){.alvos{grid-template-columns:repeat(3,1fr)}}
+.alvo{position:relative;background:linear-gradient(160deg,#1a0c10,var(--card) 55%);border:1px solid rgba(255,42,61,.22);border-radius:14px;padding:26px;overflow:hidden;transition:transform .25s,border-color .25s}
+.alvo:hover{transform:translateY(-4px);border-color:rgba(255,42,61,.6)}
+.alvo .mira{position:absolute;right:-30px;top:-30px;width:130px;height:130px;opacity:.12;transition:opacity .3s,transform .6s}
+.alvo:hover .mira{opacity:.35;transform:rotate(90deg)}
+.alvo small{font-family:var(--f-c);font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--verm);font-size:.8rem}
+.alvo h3{font-family:var(--f-d);font-weight:400;font-size:2rem;line-height:1;margin:10px 0 10px}
+.alvo p{color:var(--cinza);font-size:.97rem}
+.alvo.abatido::after{content:"NEUTRALIZADO";position:absolute;right:16px;bottom:16px;font-family:var(--f-c);font-weight:800;letter-spacing:.2em;font-size:.72rem;color:#7dffb0;border:1px solid rgba(125,255,176,.5);padding:3px 8px;border-radius:4px;transform:rotate(-6deg)}
+.faixa-cta{margin-top:26px;border:1px solid var(--linha);border-radius:14px;padding:28px;background:linear-gradient(90deg,rgba(255,42,61,.12),transparent 60%),var(--card);display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.faixa-cta h3{font-family:var(--f-d);font-weight:400;font-size:clamp(1.7rem,3.6vw,2.4rem);line-height:1}
+.faixa-cta h3 em{font-style:normal;color:var(--verm)}
+
+/* mentores */
+.contorno{font-family:var(--f-d);font-size:clamp(3.4rem,11vw,8rem);line-height:.88;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.75);letter-spacing:.02em}
+.contorno b{display:block;font-weight:400;color:#fff;-webkit-text-stroke:0;text-shadow:0 0 40px rgba(255,42,61,.35)}
+.abas{display:inline-flex;gap:6px;background:rgba(255,255,255,.04);border:1px solid var(--linha);border-radius:12px;padding:6px;margin-top:30px}
+.abas button{display:flex;align-items:center;gap:10px;background:none;border:0;color:var(--cinza);font-family:var(--f-c);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.9rem;padding:8px 14px 8px 8px;border-radius:8px;cursor:pointer;min-height:44px}
+.abas button img{width:32px;height:32px;border-radius:6px;object-fit:cover;object-position:50% 10%;border:1px solid var(--linha2)}
+.abas button[aria-selected="true"]{background:rgba(255,42,61,.14);color:#fff}
+.abas button[aria-selected="true"] img{border-color:var(--verm)}
+.operador{display:grid;gap:34px;margin-top:34px;align-items:start}
+@media (min-width:960px){.operador{grid-template-columns:420px 1fr}}
+.operador[hidden]{display:none}
+.carta{perspective:1200px;width:100%;max-width:420px;margin-inline:auto}
+.carta-in{position:relative;aspect-ratio:3/4;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.1,.2,1)}
+.carta.virada .carta-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:16px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--linha2);background:var(--card)}
+.face.verso{transform:rotateY(180deg);padding:26px;display:flex;flex-direction:column;background:linear-gradient(160deg,#1b0d12,#0f0f14)}
+.frente img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.frente::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.15),transparent 40%,rgba(7,7,10,.92) 88%)}
+.frente .scan{position:absolute;left:0;right:0;height:60px;z-index:2;background:linear-gradient(180deg,transparent,rgba(255,42,61,.28),transparent);animation:scan 3.4s linear infinite}
+@keyframes scan{from{top:-60px}to{top:100%}}
+.cantos{position:absolute;inset:14px;z-index:2;pointer-events:none;background:linear-gradient(var(--verm),var(--verm)) 0 0/22px 2px,linear-gradient(var(--verm),var(--verm)) 0 0/2px 22px,linear-gradient(var(--verm),var(--verm)) 100% 0/22px 2px,linear-gradient(var(--verm),var(--verm)) 100% 0/2px 22px,linear-gradient(var(--verm),var(--verm)) 0 100%/22px 2px,linear-gradient(var(--verm),var(--verm)) 0 100%/2px 22px,linear-gradient(var(--verm),var(--verm)) 100% 100%/22px 2px,linear-gradient(var(--verm),var(--verm)) 100% 100%/2px 22px;background-repeat:no-repeat}
+.topo-carta{position:absolute;top:26px;left:30px;right:30px;z-index:3;display:flex;justify-content:space-between;font-family:var(--f-c);font-weight:800;letter-spacing:.2em;font-size:.72rem;text-transform:uppercase}
+.topo-carta span:first-child{display:flex;align-items:center;gap:8px}
+.topo-carta span:first-child::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--verm);animation:ping 1.8s infinite}
+.base-carta{position:absolute;left:26px;right:26px;bottom:24px;z-index:3}
+.base-carta small{font-family:var(--f-c);font-weight:700;letter-spacing:.2em;font-size:.74rem;text-transform:uppercase;color:var(--verm)}
+.base-carta h3{font-family:var(--f-d);font-weight:400;font-size:3rem;line-height:.85;margin-top:6px}
+.base-carta .linha{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:12px}
+.carimbo{font-family:"Courier New",monospace;font-weight:700;color:var(--verm);border:2px solid var(--verm);padding:3px 10px;transform:rotate(-7deg);font-size:.95rem;background:rgba(0,0,0,.4)}
+.virar{display:inline-flex;align-items:center;gap:7px;background:rgba(0,0,0,.6);border:1px solid var(--linha2);color:#fff;border-radius:999px;padding:8px 14px;font-family:var(--f-c);font-weight:800;letter-spacing:.14em;font-size:.76rem;text-transform:uppercase;cursor:pointer;min-height:40px}
+.verso h4{font-family:var(--f-c);letter-spacing:.24em;font-size:.78rem;color:var(--verm);text-transform:uppercase}
+.verso h3{font-family:var(--f-d);font-weight:400;font-size:2.1rem;line-height:1;margin-top:6px}
+.verso .cargo{color:var(--cinza);font-size:.9rem}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.nums div{border:1px solid var(--linha);border-radius:10px;padding:10px 12px;background:rgba(255,255,255,.03)}
+.nums b{display:block;font-family:var(--f-d);font-weight:400;font-size:2rem;line-height:1;color:#fff}
+.nums span{font-size:.8rem;color:var(--cinza);line-height:1.2;display:block}
+.verso ul{list-style:none;display:grid;gap:6px;font-size:.9rem;color:#d6d6dc}
+.verso li{display:flex;gap:8px}
+.verso li::before{content:"▸";color:var(--verm)}
+.verso .virar{margin-top:auto;align-self:flex-start}
+.bio small{font-family:var(--f-c);font-weight:700;letter-spacing:.22em;font-size:.8rem;text-transform:uppercase;color:var(--verm)}
+.bio h3{font-family:var(--f-d);font-weight:400;font-size:clamp(2.6rem,6vw,4rem);line-height:.9;margin:6px 0 16px}
+.bio p{color:#c9c9d0;margin-bottom:12px}
+.bio p b{color:#fff}
+.aspas{position:relative;border-left:3px solid var(--verm);background:rgba(255,255,255,.035);border-radius:0 12px 12px 0;padding:18px 20px 18px 52px;margin:20px 0;font-family:var(--f-c);font-weight:800;font-size:1.25rem;line-height:1.25;text-transform:uppercase;letter-spacing:.02em}
+.aspas::before{content:"\201C";position:absolute;left:14px;top:2px;font-family:Georgia,serif;font-size:3.4rem;color:var(--verm);line-height:1}
+.mini{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0 24px}
+@media (min-width:560px){.mini{grid-template-columns:repeat(4,1fr)}}
+.mini div{border:1px solid var(--linha);border-radius:10px;padding:14px;text-align:center;background:var(--card)}
+.mini b{display:block;font-family:var(--f-d);font-weight:400;font-size:2.1rem;line-height:1}
+.mini span{font-size:.78rem;color:var(--cinza)}
+
+/* contadores */
+.placar{display:grid;grid-template-columns:repeat(2,1fr);border-block:1px solid var(--linha);background:linear-gradient(90deg,rgba(255,42,61,.06),transparent,rgba(47,107,255,.06))}
+@media (min-width:820px){.placar{grid-template-columns:repeat(4,1fr)}}
+.placar div{padding:30px 16px;text-align:center;border-right:1px solid var(--linha)}
+.placar b{display:block;font-family:var(--f-d);font-weight:400;font-size:clamp(2.6rem,6vw,3.8rem);line-height:1;color:#fff}
+.placar span{font-family:var(--f-c);font-weight:700;letter-spacing:.18em;font-size:.78rem;color:var(--cinza);text-transform:uppercase}
+
+/* recrutamento */
+.lista{display:grid;gap:12px;margin-top:34px;max-width:820px}
+.lista li{list-style:none;display:flex;align-items:center;gap:16px;border:1px solid var(--linha);background:var(--card);border-radius:12px;padding:16px 18px;transition:border-color .3s,background .3s}
+.lista li .ck{flex:none;width:32px;height:32px;border-radius:8px;border:1px solid var(--linha2);display:grid;place-items:center;transition:background .4s,border-color .4s}
+.lista li .ck svg{opacity:0;transform:scale(.4);transition:.4s}
+.lista li.ok{border-color:rgba(255,42,61,.35);background:linear-gradient(90deg,rgba(255,42,61,.08),var(--card) 40%)}
+.lista li.ok .ck{background:var(--verm);border-color:var(--verm)}
+.lista li.ok .ck svg{opacity:1;transform:none}
+
+/* pilares */
+.pilares{display:grid;gap:14px;margin-top:34px}
+@media (min-width:820px){.pilares{grid-template-columns:repeat(3,1fr)}}
+.pilar{position:relative;border:1px solid var(--linha);border-radius:14px;padding:28px 24px;background:linear-gradient(180deg,var(--card2),var(--card));overflow:hidden}
+.pilar .n{position:absolute;right:14px;top:-6px;font-family:var(--f-d);font-size:6rem;line-height:1;color:rgba(255,255,255,.04)}
+.pilar small{font-family:var(--f-c);font-weight:700;letter-spacing:.22em;font-size:.76rem;color:var(--verm)}
+.pilar h3{font-family:var(--f-d);font-weight:400;font-size:2rem;line-height:1;margin:8px 0 10px}
+.pilar p{color:var(--cinza)}
+.pilar::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--verm);transition:width .8s .2s}
+.pilar.vis::after{width:100%}
+
+/* planos */
+#planos{background:radial-gradient(ellipse at 50% 0%,rgba(255,42,61,.12),transparent 60%)}
+.planos{display:grid;gap:18px;margin-top:40px;align-items:stretch}
+@media (min-width:960px){.planos{grid-template-columns:repeat(3,1fr)}}
+.plano{position:relative;display:flex;flex-direction:column;border:1px solid var(--linha2);border-radius:16px;padding:28px 24px;background:linear-gradient(180deg,var(--card2),var(--card))}
+.plano.top{border-color:var(--verm);box-shadow:0 30px 60px -30px rgba(255,42,61,.6)}
+.plano.elite{background:linear-gradient(180deg,#1a1024,#110c18);border-color:rgba(123,47,191,.6)}
+.selo{position:absolute;top:-13px;left:24px;font-family:var(--f-c);font-weight:800;letter-spacing:.14em;font-size:.74rem;text-transform:uppercase;padding:5px 12px;border-radius:6px;background:var(--verm);color:#fff}
+.elite .selo{background:var(--roxo)}
+.plano .nivel{font-family:var(--f-c);font-weight:700;letter-spacing:.24em;font-size:.78rem;color:var(--cinza)}
+.plano h3{font-family:var(--f-d);font-weight:400;font-size:2.4rem;line-height:1;margin-top:4px}
+.plano .dur{font-size:.85rem;color:var(--cinza2)}
+.preco{display:flex;align-items:flex-start;gap:6px;margin:18px 0 2px;font-family:var(--f-d)}
+.preco small{font-size:1.3rem;margin-top:10px;color:var(--cinza)}
+.preco b{font-weight:400;font-size:4.6rem;line-height:.9}
+.plano .cond{font-size:.88rem;color:var(--cinza);margin-bottom:18px}
+.plano ul{list-style:none;display:grid;gap:9px;margin-bottom:24px;font-size:.95rem;color:#d6d6dc}
+.plano li{display:flex;gap:10px;align-items:flex-start}
+.plano li svg{flex:none;margin-top:4px;color:var(--verm)}
+.elite li svg{color:#b57bff}
+.plano li.forte{color:#fff;font-weight:600}
+.plano .btn{margin-top:auto;width:100%}
+.elite .btn-v{background:linear-gradient(180deg,#9a45e6,var(--roxo));box-shadow:0 10px 30px -10px rgba(123,47,191,.9)}
+.escassez{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;font-family:var(--f-c);font-weight:800;letter-spacing:.16em;font-size:.76rem;color:#ff8a95;text-transform:uppercase}
+.escassez::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--verm);animation:ping 1.5s infinite}
+.obs{margin-top:28px;display:grid;gap:12px;justify-items:center;text-align:center;color:var(--cinza);font-size:.95rem}
+.pagto{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.pagto span{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--linha);border-radius:8px;padding:8px 12px;background:var(--card);font-size:.88rem;color:#d4d4da}
+.pagto svg{color:#7dffb0}
+
+/* passos */
+.passos{display:grid;gap:26px;margin-top:44px;position:relative}
+@media (min-width:820px){.passos{grid-template-columns:repeat(3,1fr)}.passos::before{content:"";position:absolute;top:40px;left:16%;right:16%;border-top:2px dashed rgba(255,255,255,.15)}}
+.passo{text-align:center;position:relative}
+.passo .ico{width:80px;height:80px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 30%,#26262f,#111116);border:1px solid var(--linha2);position:relative;color:#fff;box-shadow:0 0 0 6px var(--bg)}
+.passo .ico i{position:absolute;top:-4px;right:-4px;width:26px;height:26px;border-radius:50%;background:var(--verm);font-style:normal;font-family:var(--f-d);font-size:1rem;display:grid;place-items:center}
+.passo h3{font-family:var(--f-d);font-weight:400;font-size:1.9rem;line-height:1}
+.passo p{color:var(--cinza);margin-top:8px;max-width:300px;margin-inline:auto}
+
+/* faq */
+.faq{max-width:860px;margin:34px auto 0;display:grid;gap:10px}
+.faq details{border:1px solid var(--linha);border-radius:12px;background:var(--card);overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 22px;font-family:var(--f-c);font-weight:800;letter-spacing:.06em;font-size:1.1rem;text-transform:uppercase}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:28px;height:28px;border-radius:6px;border:1px solid var(--linha2);display:grid;place-items:center;font-family:var(--f-b);font-weight:500;transition:transform .3s,background .3s}
+.faq details[open] summary::after{transform:rotate(45deg);background:var(--verm);border-color:var(--verm)}
+.faq details p{padding:0 22px 20px;color:var(--cinza)}
+
+/* final */
+.final{text-align:center;overflow:hidden;isolation:isolate;padding:120px 0}
+.final::before{content:"";position:absolute;inset:0;z-index:-2;background:url(cena.jpg) 60% 70%/cover;opacity:.3}
+.final::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,rgba(7,7,10,.5),var(--bg) 75%)}
+.final h2{font-family:var(--f-d);font-weight:400;font-size:clamp(3rem,10vw,7rem);line-height:.9}
+.final h2 em{font-style:normal;color:var(--verm);text-shadow:0 0 40px rgba(255,42,61,.5)}
+.final p{color:#cfcfd6;max-width:560px;margin:18px auto 0}
+.final .btns{justify-content:center}
+
+footer{border-top:1px solid var(--linha);padding:30px 0 100px;color:var(--cinza2);font-size:.88rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+footer a{color:var(--cinza);text-decoration:none}
+footer a:hover{color:#fff}
+
+/* whatsapp flutuante */
+.zap{position:fixed;right:18px;bottom:18px;z-index:55;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;color:#fff;box-shadow:0 10px 30px -8px rgba(37,211,102,.7);text-decoration:none}
+.zap::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(37,211,102,.6);animation:onda 2s infinite}
+@keyframes onda{to{transform:scale(1.35);opacity:0}}
+
+/* revelar */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.rv.vis{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media (max-width:600px){section{padding:72px 0}.hero{padding-top:36px}.btns .btn{width:100%}.palco{min-height:300px}}
+h1,.titulo,.contorno,.alvo h3,.faixa-cta h3,.base-carta h3,.verso h3,.bio h3,.pilar h3,.plano h3,.passo h3,.final h2{text-transform:uppercase}
+.hero-grid>*{min-width:0}
+@media (min-width:600px){.hero h1 .riscado{white-space:nowrap}}
+.btn-p{white-space:nowrap}
+@media (max-width:600px){.hero h1{font-size:clamp(2.6rem,13vw,3.6rem)}.emblema{width:min(320px,72vw)}.marca span{font-size:.82rem}.marca small{font-size:.52rem;letter-spacing:.22em}.marca img{width:34px;height:34px}.chip{font-size:.68rem;letter-spacing:.1em}.btn-p{padding:10px 12px;font-size:.78rem}}
+</style>
+</head>
+<body class="grao">
+<div id="prog"></div>
+<div class="strobo" aria-hidden="true"></div>
+
+<div class="alerta" aria-hidden="true"><div class="trilho">
+  <span><b>⚠ Vagas limitadas</b> · Turma com acompanhamento individual. Garanta a sua antes de fechar.</span>
+  <span><b>⚠ Vagas limitadas</b> · Turma com acompanhamento individual. Garanta a sua antes de fechar.</span>
+  <span><b>⚠ Vagas limitadas</b> · Turma com acompanhamento individual. Garanta a sua antes de fechar.</span>
+  <span><b>⚠ Vagas limitadas</b> · Turma com acompanhamento individual. Garanta a sua antes de fechar.</span>
+</div></div>
+
+<nav>
+  <div class="wrap">
+    <a class="marca" href="#topo"><img src="emblema.webp" alt="" width="40" height="40"><span>MENTORIA TÁTICA<small>CARREIRAS POLICIAIS</small></span></a>
+    <div class="menu"><a href="#mentores">Mentores</a><a href="#metodo">Método</a><a href="#planos">Planos</a><a href="#faq">Dúvidas</a></div>
+    <a class="btn btn-v btn-p" href="#planos">Quero minha vaga</a>
+  </div>
+</nav>
+
+<main id="topo">
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="chip">Concursos policiais · PM · PC · PRF · PF</span>
+      <h1><span class="riscado">Estudar sem rumo</span><br>não aprova.<br><span class="hl">Estratégia aprova.</span></h1>
+      <p class="lead">Cansado de estudar sem direção e sem foco? Esse é um dos maiores motivos de reprovação. A <b>Mentoria Tática</b> te dá plano, cobrança e acompanhamento diário com quem <b>já vestiu a farda</b>.</p>
+      <div class="btns">
+        <a class="btn btn-v" href="#planos">Garantir minha vaga <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-o" data-zap="Olá! Vim do site e gostaria de saber mais informações sobre a mentoria." href="https://wa.me/5562992841814" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg>Falar com o mentor</a>
+      </div>
+      <div class="selos">
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></svg>Capitão da PMGO</span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg>8 aprovações policiais</span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 0 1 0 8M22 21c0-3-2-5-4-5.6"/></svg>18 mil no Instagram</span>
+      </div>
+    </div>
+    <div>
+      <div class="palco" id="palco">
+        <div class="luz"></div>
+        <img class="emblema" id="emblema" src="emblema.webp" alt="Emblema MTCP, Mentoria Tática Carreiras Policiais" width="560" height="552">
+      </div>
+      <p class="dica" id="dica">Mova o mouse</p>
+      <button type="button" class="sirene-btn" id="sirene" aria-pressed="false"><span class="giro"></span><span id="sireneTxt">Acionar sirene</span></button>
+    </div>
+  </div>
+  <div class="role" aria-hidden="true"><i></i>ROLE</div>
+</header>
+
+<div class="fitas" aria-hidden="true">
+  <div class="fita a"><div class="trilho"><span>Polícia Militar</span><span>Polícia Civil</span><span>Polícia Rodoviária Federal</span><span>Polícia Federal</span><span>Polícia Penal</span><span>Guarda Municipal</span><span>Bombeiro Militar</span><span>Polícia Científica</span><span>Polícia Militar</span><span>Polícia Civil</span><span>Polícia Rodoviária Federal</span><span>Polícia Federal</span><span>Polícia Penal</span><span>Guarda Municipal</span><span>Bombeiro Militar</span><span>Polícia Científica</span></div></div>
+  <div class="fita b"><div class="trilho"><span>Mentoria Tática</span><span>Estratégia aprova</span><span>Mentoria Tática</span><span>Estratégia aprova</span><span>Mentoria Tática</span><span>Estratégia aprova</span><span>Mentoria Tática</span><span>Estratégia aprova</span><span>Mentoria Tática</span><span>Estratégia aprova</span><span>Mentoria Tática</span><span>Estratégia aprova</span></div></div>
+</div>
+
+<!-- 01 DIAGNÓSTICO -->
+<section id="diagnostico">
+  <div class="wrap">
+    <div class="rv"><span class="rotulo"><i>01</i>Diagnóstico</span>
+      <h2 class="titulo">Você reconhece algum desses <em>inimigos?</em></h2>
+      <p class="sub">Não é falta de esforço. É falta de estratégia, e isso tem solução. Toque em cada alvo.</p>
+    </div>
+    <div class="alvos">
+      <article class="alvo rv" tabindex="0"><svg class="mira" viewBox="0 0 100 100" fill="none" stroke="#ff2a3d" stroke-width="3" aria-hidden="true"><circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="14"/><path d="M50 4v24M50 72v24M4 50h24M72 50h24"/></svg><small>✕ Alvo 01</small><h3>Estudo sem direção</h3><p>Pula de matéria em matéria, assiste aula atrás de aula e no fim do mês não sabe se avançou.</p></article>
+      <article class="alvo rv" tabindex="0"><svg class="mira" viewBox="0 0 100 100" fill="none" stroke="#ff2a3d" stroke-width="3" aria-hidden="true"><circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="14"/><path d="M50 4v24M50 72v24M4 50h24M72 50h24"/></svg><small>✕ Alvo 02</small><h3>Meses parado</h3><p>A rotina trava, a motivação some e o edital chega antes de você estar pronto.</p></article>
+      <article class="alvo rv" tabindex="0"><svg class="mira" viewBox="0 0 100 100" fill="none" stroke="#ff2a3d" stroke-width="3" aria-hidden="true"><circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="14"/><path d="M50 4v24M50 72v24M4 50h24M72 50h24"/></svg><small>✕ Alvo 03</small><h3>Ninguém te corrige</h3><p>Sem feedback de desempenho, você repete os mesmos erros prova após prova.</p></article>
+    </div>
+    <div class="faixa-cta rv">
+      <h3>Quem passa não estuda mais. <em>Estuda melhor.</em></h3>
+      <a class="btn btn-v" href="#planos">Eu quero fazer parte</a>
+    </div>
+  </div>
+</section>
+
+<!-- 02 MENTORES -->
+<section id="mentores" style="background:linear-gradient(180deg,var(--bg),#0b0a0f)">
+  <div class="wrap">
+    <div class="centro rv"><span class="rotulo"><i>02</i>Seus mentores</span>
+      <h2 class="contorno" style="margin-top:16px">Quem vai<b>te comandar</b></h2>
+      <div class="abas" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-op="samuel"><img src="samuel.jpg" alt="">Samuel Silva</button>
+        <button type="button" role="tab" aria-selected="false" data-op="gustavo"><img src="gustavo.jpg" alt="">Gustavo Aguiar</button>
+      </div>
+    </div>
+
+    <div class="operador" id="op-samuel">
+      <div class="carta rv">
+        <div class="carta-in">
+          <div class="face frente">
+            <img src="samuel.jpg" alt="Prof. Samuel Silva, Capitão da PMGO" loading="lazy" width="900" height="1202">
+            <div class="scan"></div><div class="cantos"></div>
+            <div class="topo-carta"><span>Operador 01</span><span>PMGO</span></div>
+            <div class="base-carta"><small>Capitão PMGO · Mentor-chefe</small><h3>Samuel<br>Silva</h3>
+              <div class="linha"><span class="carimbo">8× Aprovado</span><button type="button" class="virar">↻ Ver ficha</button></div></div>
+          </div>
+          <div class="face verso">
+            <h4>Ficha operacional // 01</h4>
+            <h3>Prof. Samuel Silva</h3><p class="cargo">Capitão da Polícia Militar de Goiás</p>
+            <div class="nums"><div><b>8</b><span>aprovações em concursos policiais</span></div><div><b>10+</b><span>anos em sala de aula</span></div><div><b>2K+</b><span>alunos atendidos</span></div><div><b>18K</b><span>seguidores no Instagram</span></div></div>
+            <ul><li>Une a experiência da rua com a de sala de aula</li><li>Especialista em seleções de carreiras policiais</li><li>Suporte diário direto no WhatsApp</li></ul>
+            <button type="button" class="virar">↻ Voltar</button>
+          </div>
+        </div>
+      </div>
+      <div class="bio rv">
+        <small>Operador 01 · Mentor-chefe</small>
+        <h3>Prof. Samuel<br>Silva</h3>
+        <p>Capitão da Polícia Militar de Goiás e professor há mais de 10 anos. Já ajudou milhares de alunos a conquistarem a aprovação em concursos da área policial.</p>
+        <p>Une a vivência de quem está na rua com a experiência de sala de aula, e <b>sabe exatamente o que a banca cobra e o que a carreira exige.</b></p>
+        <div class="aspas">Eu já estive no seu lugar. Fui aprovado em 8 concursos policiais e hoje te mostro o caminho.</div>
+        <div class="mini"><div><b data-n="8">8</b><span>aprovações policiais</span></div><div><b data-n="10" data-s="+">10+</b><span>anos ensinando</span></div><div><b data-n="2000" data-p="+" data-k="1">+2K</b><span>alunos</span></div><div><b>PMGO</b><span>Capitão</span></div></div>
+        <a class="btn btn-v" href="#planos">Quero ser mentorado pelo Samuel</a>
+      </div>
+    </div>
+
+    <div class="operador" id="op-gustavo" hidden>
+      <div class="carta">
+        <div class="carta-in">
+          <div class="face frente">
+            <img src="gustavo.jpg" alt="Prof. Gustavo Aguiar, criador da plataforma Disciplinei" loading="lazy" width="820" height="1095">
+            <div class="scan"></div><div class="cantos"></div>
+            <div class="topo-carta"><span>Operador 02</span><span>Disciplinei</span></div>
+            <div class="base-carta"><small>Aprovado · Criador do Disciplinei</small><h3>Gustavo<br>Aguiar</h3>
+              <div class="linha"><span class="carimbo">Aprovado</span><button type="button" class="virar">↻ Ver ficha</button></div></div>
+          </div>
+          <div class="face verso">
+            <h4>Ficha operacional // 02</h4>
+            <h3>Prof. Gustavo Aguiar</h3><p class="cargo">Criador da plataforma Disciplinei</p>
+            <div class="nums"><div><b>✓</b><span>aprovado em concurso da área policial</span></div><div><b>~2</b><span>anos de erros que viraram método</span></div><div><b>KPIs</b><span>tempo e questões medidos</span></div><div><b>100%</b><span>do edital mapeado em árvore</span></div></div>
+            <ul><li>Método de estudo baseado em desempenho</li><li>Ciclos e revisões guiadas</li><li>Progresso por matéria e tópico</li></ul>
+            <button type="button" class="virar">↻ Voltar</button>
+          </div>
+        </div>
+      </div>
+      <div class="bio">
+        <small>Operador 02 · Estratégia e dados</small>
+        <h3>Prof. Gustavo<br>Aguiar</h3>
+        <p>Aprovado em concurso da área policial, o Gustavo passou quase 2 anos estudando de forma ineficiente, até identificar exatamente onde o processo falhava.</p>
+        <p>Com isso criou um método de estudo baseado em desempenho, que deu origem à plataforma <b>Disciplinei</b>: gestão completa do estudo com indicadores reais de evolução.</p>
+        <div class="aspas">Errei o caminho por quase 2 anos. Transformei esses erros em método para você não repetir.</div>
+        <div class="mini"><div><b>✓</b><span>aprovado na área policial</span></div><div><b>2</b><span>anos de erros viraram método</span></div><div><b>KPI</b><span>estudo por desempenho</span></div><div><b>APP</b><span>Disciplinei</span></div></div>
+        <a class="btn btn-v" href="#planos">Quero o método + Disciplinei</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="placar rv">
+  <div><b data-n="10" data-s="+">10+</b><span>Anos de experiência</span></div>
+  <div><b data-n="2000" data-p="+" data-k="1">+2K</b><span>Alunos transformados</span></div>
+  <div><b data-n="8">8</b><span>Aprovações policiais</span></div>
+  <div><b data-n="100" data-s="%">100%</b><span>Foco em resultado</span></div>
+</div>
+
+<!-- 03 RECRUTAMENTO -->
+<section id="recrutamento">
+  <div class="wrap">
+    <div class="rv"><span class="rotulo"><i>03</i>Recrutamento</span>
+      <h2 class="titulo">Para quem é a <em>Mentoria Tática</em></h2></div>
+    <ul class="lista">
+      <li class="rv"><span class="ck"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>Iniciantes que precisam de direção clara desde o primeiro dia</li>
+      <li class="rv"><span class="ck"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>Quem está há meses estudando sem ver evolução</li>
+      <li class="rv"><span class="ck"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>Quem busca método comprovado com acompanhamento de perto</li>
+      <li class="rv"><span class="ck"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>Quem precisa de constância e progresso mensurável</li>
+      <li class="rv"><span class="ck"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>Quem quer as estratégias usadas por quem já passou</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 04 DOUTRINA -->
+<section id="metodo" style="padding-top:20px">
+  <div class="wrap">
+    <div class="rv"><span class="rotulo"><i>04</i>Doutrina</span>
+      <h2 class="titulo">Os 3 pilares do <em>método</em></h2></div>
+    <div class="pilares">
+      <div class="pilar rv"><span class="n">01</span><small>PILAR 01</small><h3>Estudo com propósito</h3><p>Cronograma montado em cima do seu edital. Cada hora tem um objetivo.</p></div>
+      <div class="pilar rv"><span class="n">02</span><small>PILAR 02</small><h3>Acompanhamento real</h3><p>Suporte diário e feedback constante de desempenho. Você não estuda sozinho.</p></div>
+      <div class="pilar rv"><span class="n">03</span><small>PILAR 03</small><h3>Método validado</h3><p>Lapidado ao longo de 10 anos preparando candidatos para carreiras policiais.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 PLANOS -->
+<section id="planos">
+  <div class="wrap">
+    <div class="centro rv"><span class="rotulo"><i>05</i>Escolha sua patente</span>
+      <h2 class="titulo">Escolha seu plano e <em>entre em operação</em></h2>
+      <p class="sub">Todos os planos duram 4 meses, renováveis. Pagamento único, sem cobrança recorrente.</p></div>
+    <div class="planos">
+      <article class="plano rv">
+        <span class="nivel">NÍVEL 1</span><h3>Tático Essencial</h3><span class="dur">4 meses · renovável</span>
+        <div class="preco"><small>R$</small><b>297</b></div><p class="cond">à vista ou em até 12x no cartão</p>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Cronograma baseado no edital</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Plano de revisão individual</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Teste de aprendizagem</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Materiais complementares + livro digital</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Simulados comentados no estilo da banca</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Feedback de desempenho</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Suporte diário no WhatsApp com o Prof. Samuel (08h às 18h)</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Grupo de candidatos</li>
+        </ul>
+        <a class="btn btn-o" href="https://mpago.la/33gscVa" target="_blank" rel="noopener">Garantir Essencial</a>
+      </article>
+      <article class="plano top rv">
+        <span class="selo">★ Mais escolhido</span>
+        <span class="nivel">NÍVEL 2</span><h3>Tático Elite</h3><span class="dur">4 meses · renovável</span>
+        <div class="preco"><small>R$</small><b>397</b></div><p class="cond">à vista ou em até 12x no cartão</p>
+        <ul>
+          <li class="forte"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Tudo do Tático Essencial</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Correção de redação com feedback completo</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Reunião individual mensal (Microsoft Teams)</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Suporte diário estendido das 08h às 22h, com ligação e vídeo</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Acesso antecipado a novos materiais</li>
+        </ul>
+        <a class="btn btn-v" href="https://www.mercadopago.com.br/checkout/v1/redirect?pref_id=3276541701-1e977508-f221-42ce-8587-e9e7162bcedb" target="_blank" rel="noopener">Quero o Elite</a>
+      </article>
+      <article class="plano elite rv">
+        <span class="selo">Vagas extremamente limitadas</span>
+        <span class="nivel">NÍVEL 3</span><h3>Elite Disciplinei</h3><span class="dur">4 meses · renovável</span>
+        <div class="preco"><small>R$</small><b>697</b></div><p class="cond">à vista ou em até 12x no cartão</p>
+        <ul>
+          <li class="forte"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Tudo do Essencial e do Elite</li>
+          <li class="forte"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Plataforma Disciplinei: gestão completa dos estudos</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Planos separados por matéria</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Árvore do edital com salvamento automático</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Ciclos e revisões guiadas</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Indicadores de tempo e questões</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Progresso por matéria e tópico</li>
+        </ul>
+        <a class="btn btn-v" href="https://mpago.la/1pH4TUj" target="_blank" rel="noopener">Garantir Elite Disciplinei</a>
+        <p class="escassez">Poucas vagas nesta turma</p>
+      </article>
+    </div>
+    <div class="obs rv">
+      <p>Já é assinante Disciplinei? Seu acesso continua e é estendido pelo período da mentoria.</p>
+      <div class="pagto">
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Pagamento seguro via Mercado Pago</span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>PIX, boleto ou até 12x no cartão</span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Sem cobrança recorrente</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 PLANO DE AÇÃO -->
+<section id="acao">
+  <div class="wrap">
+    <div class="centro rv"><span class="rotulo"><i>06</i>Plano de ação</span>
+      <h2 class="titulo">3 passos para <em>começar hoje</em></h2></div>
+    <div class="passos">
+      <div class="passo rv"><div class="ico"><i>1</i><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg></div><h3>Escolha seu plano</h3><p>Essencial, Elite ou Elite Disciplinei, conforme o seu momento.</p></div>
+      <div class="passo rv"><div class="ico"><i>2</i><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0"/></svg></div><h3>Libere seu acesso</h3><p>Após a confirmação, você recebe tudo o que o seu plano inclui.</p></div>
+      <div class="passo rv"><div class="ico"><i>3</i><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 20h18M5 16l5-5 4 4 6-7"/></svg></div><h3>Resultado desde o dia 1</h3><p>Plano personalizado, suporte diário e evolução que você consegue medir.</p></div>
+    </div>
+    <div class="centro rv" style="margin-top:40px"><a class="btn btn-v" href="#planos">Não fique de fora <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </div>
+</section>
+
+<!-- 07 FAQ -->
+<section id="faq" style="padding-top:40px">
+  <div class="wrap">
+    <div class="centro rv"><span class="rotulo"><i>07</i>Briefing</span>
+      <h2 class="titulo">Perguntas <em>frequentes</em></h2></div>
+    <div class="faq">
+      <details class="rv"><summary>O que é a Mentoria Tática?</summary><p>É um acompanhamento personalizado que te ensina a estudar. Não é cursinho: funciona junto com o curso que você já tem ou com qualquer grande preparatório do Brasil.</p></details>
+      <details class="rv"><summary>Qual plano é ideal para mim?</summary><p>Essencial para quem está começando e precisa de organização. Elite para alta performance, com redação e reunião individual. Elite Disciplinei para controle total dos estudos na plataforma.</p></details>
+      <details class="rv"><summary>Serve para quem nunca estudou para concurso?</summary><p>Sim. E também para quem já estuda há bastante tempo e ainda não conquistou a aprovação.</p></details>
+      <details class="rv"><summary>Como funciona a entrega?</summary><p>Após a inscrição você recebe um plano personalizado: cronograma ajustado ao edital, guia exclusivo de redação, orientações de resumo, o livro do autor e atualizações contínuas. O Elite Disciplinei inclui o acesso à plataforma.</p></details>
+      <details class="rv"><summary>Existe grupo exclusivo?</summary><p>Sim. Um grupo no WhatsApp com suporte diário, incluído em todos os planos.</p></details>
+      <details class="rv"><summary>Inclui apostilas ou videoaulas gravadas?</summary><p>Não. A mentoria é focada em estratégia, organização e acompanhamento. O conteúdo você estuda no curso de sua preferência.</p></details>
+      <details class="rv"><summary>Como é o pagamento?</summary><p>Pagamento único via PIX, boleto ou em até 12x no cartão de crédito, sem cobranças recorrentes.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final">
+  <div class="wrap rv">
+    <span class="rotulo">Missão final</span>
+    <h2 style="margin-top:16px">Sua farda está <em>esperando.</em></h2>
+    <p>Cada dia estudando sem estratégia é um dia a mais longe da aprovação. Entre agora para a Mentoria Tática.</p>
+    <div class="btns">
+      <a class="btn btn-v" href="#planos">Garantir minha vaga agora</a>
+      <a class="btn btn-o" data-zap="Olá! Vim do site e tenho uma dúvida sobre a Mentoria Tática." href="https://wa.me/5562992841814" target="_blank" rel="noopener">Tirar dúvidas no WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Mentoria Tática · Prof. Samuel Silva. Todos os direitos reservados.</span>
+    <a href="https://www.instagram.com/mentoria.profsamuelsilva" target="_blank" rel="noopener">Instagram @mentoria.profsamuelsilva</a>
+  </div>
+</footer>
+
+<a class="zap" data-zap="Olá! Vim do site e gostaria de saber mais informações sobre a mentoria." href="https://wa.me/5562992841814" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg></a>
+
+<script>
+(function(){
+  var ZAP = "5562992841814";
+  document.querySelectorAll("[data-zap]").forEach(function(a){
+    a.href = "https://wa.me/" + ZAP + "?text=" + encodeURIComponent(a.getAttribute("data-zap"));
+  });
+
+  /* barra de progresso */
+  var prog = document.getElementById("prog");
+  addEventListener("scroll", function(){
+    var h = document.documentElement.scrollHeight - innerHeight;
+    prog.style.width = (h > 0 ? scrollY / h * 100 : 0) + "%";
+  }, {passive:true});
+
+  /* revelar ao rolar + contadores */
+  function conta(el){
+    var n = +el.getAttribute("data-n"), p = el.getAttribute("data-p") || "", s = el.getAttribute("data-s") || "", k = el.getAttribute("data-k");
+    var t0 = null;
+    function f(t){ if(!t0) t0 = t; var x = Math.min((t - t0) / 1400, 1), v = Math.round(n * (1 - Math.pow(1 - x, 3)));
+      el.textContent = p + (k && v >= 1000 ? (v / 1000).toFixed(v % 1000 ? 1 : 0).replace(".", ",") + "K" : v) + s;
+      if (x < 1) requestAnimationFrame(f); }
+    requestAnimationFrame(f);
+  }
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if (!e.isIntersecting) return;
+      e.target.classList.add("vis");
+      e.target.querySelectorAll("[data-n]").forEach(conta);
+      if (e.target.matches(".lista li")) setTimeout(function(){ e.target.classList.add("ok"); }, 250);
+      io.unobserve(e.target);
+    });
+  }, {threshold:.18});
+  document.querySelectorAll(".rv").forEach(function(el){ io.observe(el); });
+
+  /* alvos: toque para neutralizar */
+  document.querySelectorAll(".alvo").forEach(function(a){
+    function tog(){ a.classList.toggle("abatido"); if (navigator.vibrate) navigator.vibrate(30); }
+    a.addEventListener("click", tog);
+    a.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tog(); } });
+  });
+
+  /* emblema 3D */
+  var palco = document.getElementById("palco"), em = document.getElementById("emblema");
+  if (matchMedia("(hover:hover)").matches) {
+    palco.addEventListener("pointermove", function(e){
+      var r = palco.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      em.classList.add("mexendo");
+      em.style.transform = "rotateY(" + (x * 26) + "deg) rotateX(" + (-y * 26) + "deg) scale(1.04)";
+    });
+    palco.addEventListener("pointerleave", function(){ em.style.transform = ""; em.classList.remove("mexendo"); });
+  } else {
+    document.getElementById("dica").textContent = "Toque na sirene";
+  }
+
+  /* sirene: luz + som */
+  var btnS = document.getElementById("sirene"), txtS = document.getElementById("sireneTxt"), ctx = null, osc = null, gan = null, lfo = null, tmr = null;
+  function liga(){
+    document.body.classList.add("sirene-on"); btnS.setAttribute("aria-pressed", "true"); txtS.textContent = "Desligar sirene";
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      osc = ctx.createOscillator(); gan = ctx.createGain(); lfo = ctx.createOscillator(); var lg = ctx.createGain();
+      osc.type = "sawtooth"; osc.frequency.value = 900; lfo.frequency.value = .55; lg.gain.value = 420;
+      lfo.connect(lg); lg.connect(osc.frequency);
+      var filtro = ctx.createBiquadFilter(); filtro.type = "lowpass"; filtro.frequency.value = 2200;
+      osc.connect(filtro); filtro.connect(gan); gan.connect(ctx.destination);
+      gan.gain.setValueAtTime(0, ctx.currentTime); gan.gain.linearRampToValueAtTime(.06, ctx.currentTime + .2);
+      osc.start(); lfo.start();
+    } catch(e){}
+    if (navigator.vibrate) navigator.vibrate([120, 80, 120]);
+    tmr = setTimeout(desliga, 5000);
+  }
+  function desliga(){
+    clearTimeout(tmr); document.body.classList.remove("sirene-on"); btnS.setAttribute("aria-pressed", "false"); txtS.textContent = "Acionar sirene";
+    try { if (gan) { gan.gain.linearRampToValueAtTime(0, ctx.currentTime + .25); var o = osc, l = lfo; setTimeout(function(){ o.stop(); l.stop(); }, 300); } } catch(e){}
+    osc = gan = lfo = null;
+  }
+  btnS.addEventListener("click", function(){ document.body.classList.contains("sirene-on") ? desliga() : liga(); });
+
+  /* mentores: abas e fichas */
+  var abas = document.querySelectorAll(".abas button");
+  abas.forEach(function(b){
+    b.addEventListener("click", function(){
+      abas.forEach(function(x){ x.setAttribute("aria-selected", x === b ? "true" : "false"); });
+      ["samuel", "gustavo"].forEach(function(id){
+        var op = document.getElementById("op-" + id); op.hidden = id !== b.getAttribute("data-op");
+        op.querySelector(".carta").classList.remove("virada");
+        op.querySelectorAll(".rv").forEach(function(r){ r.classList.add("vis"); });
+        if (!op.hidden) op.querySelectorAll(".mini [data-n]").forEach(conta);
+      });
+    });
+  });
+  document.querySelectorAll(".virar").forEach(function(v){
+    v.addEventListener("click", function(){ v.closest(".carta").classList.toggle("virada"); });
+  });
+})();
+</script>
+</body>
+</html>
