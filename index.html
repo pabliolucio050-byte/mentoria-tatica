@@ -295,9 +295,61 @@ h1,.titulo,.contorno,.alvo h3,.faixa-cta h3,.base-carta h3,.verso h3,.bio h3,.pi
 @media (min-width:600px){.hero h1 .riscado{white-space:nowrap}}
 .btn-p{white-space:nowrap}
 @media (max-width:600px){.hero h1{font-size:clamp(2.6rem,13vw,3.6rem)}.emblema{width:min(320px,72vw)}.marca span{font-size:.82rem}.marca small{font-size:.52rem;letter-spacing:.22em}.marca img{width:34px;height:34px}.chip{font-size:.68rem;letter-spacing:.1em}.btn-p{padding:10px 12px;font-size:.78rem}}
+img{height:auto}
+/* tela de abertura */
+#abertura{position:fixed;inset:0;z-index:9999;background:#050507;display:grid;place-items:center;transition:opacity .5s ease,visibility .5s}
+#abertura.sai{opacity:0;visibility:hidden}
+#abertura::before,#abertura::after{content:"";position:absolute;top:0;width:60%;height:100%;pointer-events:none;mix-blend-mode:screen}
+#abertura::before{left:0;background:radial-gradient(ellipse at 0% 30%,rgba(255,30,50,.55),transparent 60%);animation:sirA .45s steps(1) infinite}
+#abertura::after{right:0;background:radial-gradient(ellipse at 100% 30%,rgba(40,90,255,.6),transparent 60%);animation:sirB .45s steps(1) infinite}
+@keyframes sirA{0%{opacity:1}50%{opacity:.08}}
+@keyframes sirB{0%{opacity:.08}50%{opacity:1}}
+.ab-in{position:relative;z-index:1;text-align:center;width:min(340px,82vw)}
+.ab-in img{width:150px;height:auto;margin:0 auto 18px;filter:drop-shadow(0 0 24px rgba(255,42,61,.45));animation:abPulso 1s ease-in-out infinite}
+@keyframes abPulso{50%{transform:scale(1.06)}}
+.ab-luzes{display:flex;justify-content:center;gap:6px;margin-bottom:16px}
+.ab-luzes i{width:34px;height:9px;border-radius:3px;background:#2a0b10}
+.ab-luzes i:nth-child(-n+3){animation:ledV .3s steps(1) infinite}
+.ab-luzes i:nth-child(n+4){animation:ledA .3s steps(1) infinite}
+@keyframes ledV{0%{background:#ff2a3d;box-shadow:0 0 14px #ff2a3d}50%{background:#2a0b10;box-shadow:none}}
+@keyframes ledA{0%{background:#0d1a3a;box-shadow:none}50%{background:#2f6bff;box-shadow:0 0 14px #2f6bff}}
+.ab-txt{font-family:var(--f-c);font-weight:800;letter-spacing:.28em;text-transform:uppercase;font-size:.9rem;color:#fff;min-height:1.4em}
+.ab-txt::after{content:"_";animation:cursorP .6s steps(1) infinite;color:var(--verm)}
+@keyframes cursorP{50%{opacity:0}}
+.ab-barra{height:4px;background:rgba(255,255,255,.1);border-radius:2px;margin-top:14px;overflow:hidden}
+.ab-barra b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--verm),#ff7a85);box-shadow:0 0 12px var(--verm)}
+.ab-pct{font-family:var(--f-d);font-size:1.6rem;color:var(--cinza);margin-top:8px;letter-spacing:.06em}
+body.carregando{overflow:hidden}
 </style>
 </head>
-<body class="grao">
+<body class="grao carregando">
+<div id="abertura" role="status" aria-label="Carregando">
+  <div class="ab-in">
+    <img src="emblema.webp" alt="" width="560" height="553">
+    <div class="ab-luzes"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="ab-txt" id="abTxt">Acionando sirene</div>
+    <div class="ab-barra"><b id="abBarra"></b></div>
+    <div class="ab-pct" id="abPct">0%</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var ab = document.getElementById("abertura"), bar = document.getElementById("abBarra"), pct = document.getElementById("abPct"), txt = document.getElementById("abTxt");
+  var fases = ["Acionando sirene", "Carregando operação", "Verificando credenciais", "Acesso liberado"];
+  var dur = 1900, t0 = performance.now(), pronto = false, fim = false;
+  addEventListener("load", function(){ pronto = true; });
+  setTimeout(function(){ pronto = true; }, 4000);
+  function passo(t){
+    var x = Math.min((t - t0) / dur, pronto ? 1 : .9), v = Math.round(x * 100);
+    bar.style.width = v + "%"; pct.textContent = v + "%";
+    txt.textContent = fases[Math.min(Math.floor(x * fases.length), fases.length - 1)];
+    if (x < 1) requestAnimationFrame(passo);
+    else if (!fim) { fim = true; setTimeout(function(){ ab.classList.add("sai"); document.body.classList.remove("carregando"); setTimeout(function(){ ab.remove(); }, 600); }, 250); }
+  }
+  requestAnimationFrame(passo);
+})();
+</script>
 <div id="prog"></div>
 <div class="strobo" aria-hidden="true"></div>
 
