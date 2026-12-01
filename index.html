@@ -320,6 +320,38 @@ img{height:auto}
 .ab-barra b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--verm),#ff7a85);box-shadow:0 0 12px var(--verm)}
 .ab-pct{font-family:var(--f-d);font-size:1.6rem;color:var(--cinza);margin-top:8px;letter-spacing:.06em}
 body.carregando{overflow:hidden}
+/* viatura com giroflex ao vivo */
+.hero::before{display:none}
+.hero{position:relative}
+.cena{position:absolute;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.cena-box{position:absolute;left:0;top:0;width:100%;aspect-ratio:1344/752}
+.cena-box img{width:100%;height:100%;display:block;opacity:.62;-webkit-mask-image:radial-gradient(ellipse 60% 75% at 72% 45%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 60% 75% at 72% 45%,#000 55%,transparent 100%)}
+.hero::after{display:none}
+.cena.luzes{z-index:-1}
+.hero::before{display:block!important;content:"";position:absolute;inset:0;z-index:-1;opacity:1;background:linear-gradient(90deg,var(--bg) 22%,rgba(7,7,10,.55) 52%,rgba(7,7,10,.25)),linear-gradient(0deg,var(--bg),transparent 30%)}
+@media (max-width:959px){.hero::before{background:linear-gradient(180deg,var(--bg) 0%,rgba(7,7,10,.9) 40%,rgba(7,7,10,.3) 62%,rgba(7,7,10,.3) 88%,var(--bg) 100%)}}
+.cena-box i{position:absolute;display:block}
+.apaga{background:#03040a;filter:blur(5px);border-radius:40%;opacity:0}
+.apaga.a{left:64.6%;top:20.4%;width:9.6%;height:5%;animation:offA var(--gf,1.1s) infinite}
+.apaga.v{left:75.6%;top:19.2%;width:10.4%;height:5%;animation:offV var(--gf,1.1s) infinite}
+.led{width:3.2%;height:4.4%;margin:-2.2% 0 0 -1.6%;border-radius:50%;mix-blend-mode:screen;opacity:0}
+.led.a{background:radial-gradient(circle,#fff 0 18%,#7fb0ff 30%,rgba(47,107,255,.55) 52%,transparent 70%);animation:ledOnA var(--gf,1.1s) infinite}
+.led.v{background:radial-gradient(circle,#fff 0 18%,#ff9aa4 30%,rgba(255,30,50,.55) 52%,transparent 70%);animation:ledOnV var(--gf,1.1s) infinite}
+.raio{mix-blend-mode:screen;opacity:0;border-radius:50%}
+.raio.a{left:46%;top:-18%;width:46%;height:80%;background:radial-gradient(closest-side,rgba(47,107,255,.75),rgba(47,107,255,.18) 55%,transparent);animation:ledOnA var(--gf,1.1s) infinite}
+.raio.v{left:66%;top:-20%;width:46%;height:80%;background:radial-gradient(closest-side,rgba(255,30,50,.75),rgba(255,30,50,.18) 55%,transparent);animation:ledOnV var(--gf,1.1s) infinite}
+.reflexo{mix-blend-mode:screen;opacity:0;border-radius:50%;filter:blur(8px)}
+.reflexo.a{left:44%;top:74%;width:34%;height:30%;background:radial-gradient(closest-side,rgba(47,107,255,.5),transparent);animation:ledOnA var(--gf,1.1s) infinite}
+.reflexo.v{left:66%;top:74%;width:34%;height:30%;background:radial-gradient(closest-side,rgba(255,30,50,.5),transparent);animation:ledOnV var(--gf,1.1s) infinite}
+.estrela{left:69%;top:22%;width:22%;height:.5%;margin-top:-.25%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);mix-blend-mode:screen;opacity:0;animation:ledOnA var(--gf,1.1s) infinite}
+.estrela.v2{left:72%;top:21%;animation-name:ledOnV}
+@keyframes ledOnA{0%,8%,16%,24%{opacity:1}4%,12%,20%,28%,100%{opacity:0}}
+@keyframes ledOnV{0%,50%,100%{opacity:0}52%,60%,68%,76%{opacity:1}56%,64%,72%,80%{opacity:0}}
+@keyframes offA{0%,28%{opacity:0}34%,96%{opacity:.75}100%{opacity:0}}
+@keyframes offV{0%,46%{opacity:.75}50%,80%{opacity:0}86%,100%{opacity:.75}}
+.sirene-on{--gf:.6s}
+.sirene-on .cena-box img{opacity:.75}
+@media (prefers-reduced-motion:reduce){.cena-box i{display:none}}
 </style>
 </head>
 <body class="grao carregando">
@@ -371,6 +403,7 @@ body.carregando{overflow:hidden}
 <main id="topo">
 <!-- HERO -->
 <header class="hero">
+  <div class="cena" aria-hidden="true"><div class="cena-box" id="cenaBox"><img src="cena.jpg" alt=""></div></div><div class="cena luzes" aria-hidden="true"><div class="cena-box" id="luzBox"><i class="raio a"></i><i class="raio v"></i><i class="reflexo a"></i><i class="reflexo v"></i><i class="apaga a"></i><i class="apaga v"></i><i class="led a" style="left:66.2%;top:22.9%"></i><i class="led a" style="left:68.1%;top:22.9%"></i><i class="led a" style="left:70.1%;top:22.9%"></i><i class="led a" style="left:72.3%;top:22.9%"></i><i class="led v" style="left:76.6%;top:21.8%;animation-delay:0s"></i><i class="led v" style="left:77.8%;top:21.8%;animation-delay:0s"></i><i class="led v" style="left:79.6%;top:21.8%;animation-delay:0s"></i><i class="led v" style="left:81.5%;top:21.8%;animation-delay:0s"></i><i class="led v" style="left:83.7%;top:21.8%;animation-delay:0s"></i><i class="estrela"></i><i class="estrela v2"></i></div></div>
   <div class="wrap hero-grid">
     <div>
       <span class="chip">Concursos policiais · PM · PC · PRF · PF</span>
@@ -653,6 +686,21 @@ body.carregando{overflow:hidden}
   document.querySelectorAll("[data-zap]").forEach(function(a){
     a.href = "https://wa.me/" + ZAP + "?text=" + encodeURIComponent(a.getAttribute("data-zap"));
   });
+
+  /* viatura: encaixa a cena cobrindo o topo, com foco no giroflex */
+  var cenaBox = document.getElementById("cenaBox"), hero = document.querySelector(".hero");
+  function encaixa(){
+    if (!cenaBox) return;
+    var hr = hero.getBoundingClientRect(), pr = document.getElementById("palco").getBoundingClientRect();
+    var W = hr.width, bw = Math.max(pr.width * 2.3, W < 700 ? 880 : 1000), bh = bw * 752 / 1344;
+    var cx = pr.left - hr.left + pr.width / 2, topo = pr.top - hr.top;
+    bw = Math.max(bw, (W - cx) / .245 + 60); bh = bw * 752 / 1344;
+    [cenaBox, document.getElementById("luzBox")].forEach(function(b){
+      b.style.width = bw + "px"; b.style.height = bh + "px";
+      b.style.left = (cx - bw * .755) + "px"; b.style.top = (topo - bh * .2 - (W < 700 ? 10 : 40)) + "px";
+    });
+  }
+  encaixa(); addEventListener("resize", encaixa); addEventListener("load", encaixa);
 
   /* barra de progresso */
   var prog = document.getElementById("prog");
