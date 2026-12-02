@@ -598,16 +598,19 @@ body.carregando{overflow:hidden}
         <div class="campo full"><label for="fArea">Para qual área você está estudando?</label>
           <select id="fArea" name="area" required>
             <option value="" selected disabled>Selecione</option>
-            <option>Polícia Militar (PM)</option>
-            <option>Polícia Civil (PC)</option>
-            <option>Polícia Rodoviária Federal (PRF)</option>
-            <option>Polícia Federal (PF)</option>
-            <option>Polícia Penal</option>
-            <option>Guarda Civil Municipal (GCM)</option>
+            <option>PMGO (Polícia Militar de Goiás)</option>
+            <option>PCGO (Polícia Civil de Goiás)</option>
+            <option>PPGO (Polícia Penal de Goiás)</option>
+            <option>PMMG (Polícia Militar de Minas Gerais)</option>
+            <option>PPMG (Polícia Penal de Minas Gerais)</option>
+            <option>PRF (Polícia Rodoviária Federal)</option>
+            <option>PF (Polícia Federal)</option>
+            <option>GCM (Guarda Civil Municipal)</option>
             <option>Corpo de Bombeiros</option>
             <option>Ainda não decidi</option>
-            <option>Outra área</option>
-          </select></div>
+            <option value="Outra">Outra (vou informar)</option>
+          </select>
+          <input id="fOutra" name="area_outra" type="text" placeholder="Qual concurso? Ex.: PMDF, PCSP, Polícia Penal do DF..." maxlength="100" style="display:none;margin-top:10px"></div>
         <div class="campo full"><label for="fDif">Qual a sua maior dificuldade hoje nos estudos?</label><textarea id="fDif" name="dificuldade" placeholder="Ex.: não consigo manter constância, não sei por onde começar, travo nas questões..." required maxlength="1000"></textarea></div>
         <div class="hp" aria-hidden="true"><label for="fSite">Site</label><input id="fSite" name="site_url" type="text" tabindex="-1" autocomplete="off"></div>
       </div>
@@ -858,17 +861,21 @@ body.carregando{overflow:hidden}
     if (d.length > 7) r = "(" + d.slice(0,2) + ") " + d.slice(2, d.length - 4) + "-" + d.slice(-4);
     zap.value = r;
   });
+  var area = document.getElementById("fArea"), outra = document.getElementById("fOutra");
+  area.addEventListener("change", function(){
+    var on = area.value === "Outra"; outra.style.display = on ? "block" : "none"; if (on) outra.focus();
+  });
   function aviso(t, tipo){ msg.className = "form-msg " + tipo; msg.textContent = t; }
   f.addEventListener("submit", function(e){
     e.preventDefault();
     var dig = zap.value.replace(/\D/g, "");
-    if (!f.nome.value.trim() || dig.length < 10 || !/^\S+@\S+\.\S+$/.test(f.email.value.trim()) || !f.area.value || !f.dificuldade.value.trim()) {
-      aviso("Preencha todos os campos corretamente (WhatsApp com DDD e um e-mail válido).", "erro"); return;
+    if (!f.nome.value.trim() || dig.length < 10 || !/^\S+@\S+\.\S+$/.test(f.email.value.trim()) || !f.area.value || (f.area.value === "Outra" && !outra.value.trim()) || !f.dificuldade.value.trim()) {
+      aviso("Preencha todos os campos corretamente (WhatsApp com DDD, e-mail válido e, se escolheu Outra, qual concurso).", "erro"); return;
     }
     btn.disabled = true; btn.firstChild.textContent = "Enviando... ";
-    fetch(URL_PLANILHA, { method: "POST", mode: "no-cors", body: new URLSearchParams(new FormData(f)) })
+    fetch(URL_PLANILHA, { method: "POST", mode: "no-cors", body: (function(){ var d = new URLSearchParams(new FormData(f)); if (d.get("area") === "Outra") d.set("area", "Outra: " + outra.value.trim()); d.delete("area_outra"); return d; })() })
       .then(function(){
-        f.reset(); aviso("Recebemos seus dados! Em breve um especialista vai te chamar no WhatsApp.", "ok");
+        f.reset(); outra.style.display = "none"; aviso("Recebemos seus dados! Em breve um especialista vai te chamar no WhatsApp.", "ok");
         if (window.fbq) fbq("track", "Lead");
       })
       .catch(function(){ aviso("Não foi possível enviar agora. Tente novamente ou fale direto no WhatsApp.", "erro"); })
